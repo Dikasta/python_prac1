@@ -27,6 +27,11 @@ for line in chain.from_iterable(read_file_lines(p) for p in paths):
 # chunks = [[1, 2], [3], [4, 5]]
 # print(list(chain.from_iterable(chunks)))
 # # [1, 2, 3, 4, 5]
+#case4 
+
+combined = list(chain([1, 2], (3, 4), "ab")) # chain is nested iterator
+print(combined)  # [1, 2, 3, 4, 'a', 'b']
+
 
 #itertools.chain.from_iterable(iterable) ->flattens one level of a nested iterable lazily, pulling items one at a time without building a new list in memory.
 
