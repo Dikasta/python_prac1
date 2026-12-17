@@ -52,3 +52,54 @@ with open("out.bin", "wb") as f:  # wb => write binary
   f.write(text.encode("utf-8"))
 
 #===============================================================
+
+
+
+
+
+# iter is just iterator
+it = iter("abcdefghij")
+print(next(it))  # "a"
+print(next(it))  # "b"
+print(list(it))  # ["c", "d", "e", "f", "g", "h", "i", "j"]
+print(list(it))  # [] — exhausted
+#=======================================
+#concept slice
+#from itertools import islice
+
+# islice(iterable, stop)
+# islice(iterable, start, stop[, step])
+# * iterable: Any iterable or iterator (list, generator, file object, range, itertools.count, etc.).
+# * start: Starting index (inclusive). Defaults to 0 when omitted.
+# * stop: Stopping index (exclusive), or None to slice all the way to exhaustion.
+# * step: Step size (optional). Defaults to 1; must be a non-negative integer.
+# Key difference from list slicing: islice consumes elements from the iterator as it advances—even skipped items before start or skipped by step are pulled and discarded from the underlying iterator. It also does not support negative indices or negative steps.
+# Practical Examples
+# from itertools import count, islice
+#
+# # count(10) is an infinite sequence: 10, 11, 12, ...
+# first_five = list(islice(count(10), 5))
+# print(first_five)  # [10, 11, 12, 13, 14]
+# ----------
+# from itertools import islice
+#
+# letters = iter("abcdefghij")
+# # Start at index 2 ('c'), stop before index 8 ('i'), step by 2
+# selected = list(islice(letters, 2, 8, 2))
+# print(selected)  # ['c', 'e', 'g']
+#
+# ------------
+# Reading a Slice of Lines from a File
+# Avoid loading a massive file into memory when you only need lines 100 through 104 (0-indexed):
+# Python
+#
+# from itertools import islice
+#
+# with open("app.log", encoding="utf-8") as f:
+#   sample_lines = list(islice(f, 100, 105)) # print file specific lines only
+
+
+
+
+#==================================================
+
